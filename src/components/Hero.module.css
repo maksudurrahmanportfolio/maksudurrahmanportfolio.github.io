@@ -1,0 +1,283 @@
+/* The hero runs up under the transparent bar; without JavaScript the bar is solid and in the flow. */
+.hero {
+  position: relative;
+  margin-top: calc(-1 * var(--bar-h));
+  background-image: var(--hero-light);
+}
+
+:global(.no-js) .hero {
+  margin-top: 0;
+}
+
+/* Desktop: statement · window · affiliations and actions. The window and the affiliations rest on the
+   bottom edge; the statement is centred on the window. */
+.inner {
+  --win-w: min(calc(clamp(420px, 72svh, 820px) * 0.56), 25vw);
+  --win-h: calc(var(--win-w) / 0.56);
+  --aside-w: clamp(264px, 20.5vw, 340px);
+  --aside-pad: clamp(0px, 1.1vw, 18px);
+  /*
+   * The photo moves left into the room the statement leaves, to sit halfway between the statement and the
+   * details (his request, 19 Dec 2026), by 64px at most. 7.7 × the statement's size covers its longest
+   * line, "Data science, AI &" (7.63); taking half the spare room at most, the line can never wrap.
+   */
+  --shift: clamp(0px, calc((100% - var(--win-w) - var(--aside-w) - 2 * var(--gutter) - 7.7 * var(--text-display) - var(--aside-pad)) / 2), 64px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) calc(var(--win-w) + var(--shift)) var(--aside-w);
+  grid-template-rows: auto;
+  align-content: end;
+  align-items: end;
+  column-gap: var(--gutter);
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-top: calc(var(--bar-h) + 40px);
+  padding-bottom: clamp(28px, 5.6svh, 56px);
+}
+
+:global(.no-js) .inner {
+  min-height: calc(100svh - var(--bar-h));
+  padding-top: 40px;
+}
+
+/* The page's only motion: one fade on load. */
+@media (prefers-reduced-motion: no-preference) {
+  .inner > * {
+    animation: hero-fade var(--duration-fade) var(--ease-fade) both;
+  }
+}
+
+@keyframes hero-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* Level with the middle of the photo, not on the bottom edge (his request, 19 Dec 2026). */
+.lead {
+  grid-row: 1;
+  grid-column: 1;
+  align-self: center;
+}
+
+/* At the start of its column: the room after it (--shift) moves it left. */
+.window {
+  grid-row: 1;
+  grid-column: 2;
+  justify-self: start;
+  width: var(--win-w);
+  height: var(--win-h);
+  background: var(--color-portrait-ground);
+}
+
+.aside {
+  grid-row: 1;
+  grid-column: 3;
+  padding-left: var(--aside-pad);
+}
+
+.statement {
+  font: 200 var(--text-display) / 1.03 var(--font-serif);
+  letter-spacing: -0.014em;
+  text-wrap: balance;
+}
+
+.facts {
+  font-size: var(--text-small);
+  line-height: 1.55;
+  letter-spacing: 0.01em;
+}
+
+/* One line per affiliation (Qubit, then the research post), a small step apart. */
+.factLine {
+  text-wrap: balance;
+}
+
+.factLine + .factLine {
+  margin-top: 6px;
+}
+
+/* Wide screens: the column is narrow, so role and place take a line each, without the dot. */
+@media (min-width: 1200px) {
+  .fact {
+    display: block;
+  }
+
+  .factSep {
+    display: none;
+  }
+}
+
+.actions {
+  margin-top: clamp(22px, 3.4svh, 34px);
+}
+
+/*
+ * The intro's small links are white (ivory) rather than the muted link colour, with no underline, at his
+ * request (19 Dec 2026): the logos and the arrow already mark them as links. Hover turns them brass. The
+ * two-class selectors outrank the shared link style's underline, whatever order the stylesheets load in.
+ */
+.researchLink,
+.elsewhere {
+  --link: var(--color-ivory);
+  --link-hover: var(--color-brass);
+}
+
+.aside .researchLink,
+.elsewhere .elsewhereLink {
+  text-decoration: none;
+}
+
+.researchLink {
+  display: inline-block;
+  margin-top: 18px;
+}
+
+/* The direct links, each with its logo, right under Download CV: two by two, since four don't fit on one
+   line in this column. The logos set the items apart and show where each link goes, so they carry no ↗
+   (screen readers still hear "opens in a new tab"). */
+.elsewhere {
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  align-items: baseline;
+  gap: 6px 1.6em;
+  margin-top: 14px;
+  font-size: var(--text-ui);
+}
+
+/* Tablet, landscape: statement and affiliations stacked beside the window. */
+@media (max-width: 1199px) {
+  .inner {
+    --win-w: min(calc(clamp(360px, 74svh, 760px) * 0.58), 40vw);
+    --win-h: calc(var(--win-w) / 0.58);
+    grid-template-columns: minmax(0, 1fr) var(--win-w);
+    grid-template-rows: 1fr auto;
+  }
+
+  .lead {
+    grid-row: 1;
+    grid-column: 1;
+    align-self: end;
+    padding-right: var(--gutter);
+  }
+
+  .window {
+    grid-row: 1 / 3;
+    grid-column: 2;
+    align-self: end;
+  }
+
+  .aside {
+    grid-row: 2;
+    grid-column: 1;
+    align-self: end;
+    max-width: 34rem;
+    padding: clamp(24px, 3.4svh, 40px) var(--gutter) 0 0;
+  }
+}
+
+/* Tablet, portrait: statement on top, affiliations beside the window. */
+@media (max-width: 1199px) and (max-aspect-ratio: 1/1) {
+  .inner {
+    --win-w: clamp(300px, calc((100svh - 420px) * 0.68), 54vw);
+    --win-h: calc(var(--win-w) / 0.68);
+    grid-template-rows: auto auto;
+    row-gap: clamp(36px, 5vw, 56px);
+  }
+
+  .lead {
+    grid-row: 1;
+    grid-column: 1 / -1;
+    padding-right: 0;
+  }
+
+  .window {
+    grid-row: 2;
+    grid-column: 2;
+  }
+
+  .aside {
+    grid-row: 2;
+    grid-column: 1;
+    padding-top: 0;
+  }
+
+  /* Wide enough for "Data science, AI &" on one line. */
+  .statement {
+    max-width: 16ch;
+  }
+}
+
+/* Phone: window, then statement, then affiliations and actions. */
+@media (max-width: 699px) {
+  .inner {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    align-content: start;
+    row-gap: 0;
+    padding-top: calc(var(--bar-h) + 10px);
+    padding-bottom: 48px;
+  }
+
+  :global(.no-js) .inner {
+    padding-top: 10px;
+  }
+
+  .window {
+    grid-row: 1;
+    grid-column: 1;
+    width: 100%;
+    height: clamp(300px, calc(100svh - 486px), 470px);
+  }
+
+  .lead {
+    grid-row: 2;
+    grid-column: 1;
+    margin-top: 22px;
+    padding-right: 0;
+  }
+
+  .aside {
+    grid-row: 3;
+    grid-column: 1;
+    max-width: none;
+    margin-top: 16px;
+    padding: 0;
+  }
+
+  .statement {
+    max-width: none;
+  }
+
+  .researchLink {
+    margin-top: 4px;
+  }
+
+  .elsewhere {
+    margin-top: 6px;
+  }
+}
+
+/* Touch screens and phones: targets of at least 44px. The contact links grow by padding. */
+@media (max-width: 699px), (pointer: coarse) {
+  .researchLink {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .elsewhereLink {
+    display: inline-block;
+    padding-block: calc((44px - 1.4em) / 2);
+  }
+}
+
+/* Narrow phones: one step down, so "machine learning" still fits on its line. */
+@media (max-width: 359px) {
+  .statement {
+    font-size: 2.25rem;
+  }
+}

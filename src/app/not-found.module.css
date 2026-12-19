@@ -1,0 +1,40 @@
+/* A calm 404: the hero's ground and light, one statement, one way back. */
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  background-image: var(--hero-light);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  height: var(--bar-h);
+}
+
+.name {
+  padding-block: 14px;
+  font: 400 1.25rem / 1 var(--font-serif);
+  letter-spacing: 0.004em;
+  text-decoration: none;
+}
+
+.main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-block: 40px clamp(48px, 12svh, 120px);
+}
+
+.title {
+  font: 200 var(--text-display) / 1.03 var(--font-serif);
+  letter-spacing: -0.014em;
+}
+
+.text {
+  max-width: 34rem;
+  margin-block: 20px 18px;
+  color: var(--text-muted);
+}

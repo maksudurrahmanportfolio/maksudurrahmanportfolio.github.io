@@ -1,0 +1,17 @@
+/* As tall as the label's capitals and centred on them, so it reads as part of the line. Not underlined. */
+.icon {
+  display: inline-block;
+  flex: none;
+  width: 1.05em;
+  height: 1.05em;
+  margin-right: 0.45em;
+  vertical-align: -0.17em;
+  fill: currentColor;
+}
+
+/* Windows high-contrast modes: follow the link colour the system chooses. */
+@media (forced-colors: active) {
+  .icon {
+    fill: LinkText;
+  }
+}

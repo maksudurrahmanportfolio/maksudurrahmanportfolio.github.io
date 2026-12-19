@@ -1,0 +1,15 @@
+.status {
+  min-width: 4em;
+  color: var(--text-muted);
+  font-size: var(--text-small);
+}
+
+/* Shown only if copying fails: the citation, selected, on its own line. */
+.fallback {
+  flex-basis: 100%;
+  max-width: 52em;
+  padding: 12px 14px;
+  border: 1px solid var(--rule);
+  font-size: var(--text-ui);
+  user-select: all;
+}

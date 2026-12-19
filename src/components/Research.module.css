@@ -1,0 +1,77 @@
+/*
+ * The section ends on its bands, with no bottom padding: the ivory Publication section below is the
+ * seventh band. Experience above, on the same forest, already ends with a section's worth of space.
+ */
+.research {
+  padding-top: 0;
+}
+
+/* Band 1: a thin ink edge that opens the run. */
+.edge {
+  height: clamp(20px, 2vw, 32px);
+  background: var(--band-1);
+}
+
+/*
+ * Bands 2–6, one interest each, counted back from the last: the last interest always takes band 6,
+ * one step before the ivory Publication section, so the steps stay even however many interests
+ * there are (four start on band 3; any past five keep band 2). Ivory text on bands 2–4, ink on 5
+ * and 6 (contrast: ivory on band 4 4.86, ink on band 5 4.70, ink on band 6 8.41).
+ */
+.band {
+  padding-block: clamp(6px, 0.6vw, 9px);
+  background: var(--band-2);
+}
+
+.band:nth-last-child(4) {
+  background: var(--band-3);
+}
+
+.band:nth-last-child(3) {
+  background: var(--band-4);
+}
+
+.band:nth-last-child(2) {
+  background: var(--band-5);
+  color: var(--color-ink);
+}
+
+.band:nth-last-child(1) {
+  background: var(--band-6);
+  color: var(--color-ink);
+}
+
+.row {
+  align-items: baseline;
+}
+
+/* Where the term "Interests" stood before: the left column, beside the first interest. */
+.label {
+  grid-column: 1 / 4;
+  color: var(--text-muted);
+  font-size: var(--text-body);
+}
+
+.interest {
+  grid-column: 4 / -1;
+  font: 300 clamp(1.5rem, 2.2vw, 2rem) / 1.15 var(--font-serif);
+  letter-spacing: -0.008em;
+}
+
+/* Spectral 300 only where the names are set at 32px or more. */
+@media (max-width: 1454px) {
+  .interest {
+    font-weight: 400;
+  }
+}
+
+/* Single column: the names align left, and the heading above already says what they are. */
+@media (max-width: 1079px) {
+  .label {
+    display: none;
+  }
+
+  .interest {
+    grid-column: 1 / -1;
+  }
+}

@@ -1,0 +1,55 @@
+/*
+ * Small shared pieces used by several sections. Colours come from the surface
+ * (globals.css), so the same class works on the green and the ivory half.
+ */
+
+/* Section title (h2): Spectral 300. Sections may change the space below with --title-gap. */
+.sectionTitle {
+  margin-bottom: var(--title-gap, var(--space-title));
+  font: 300 var(--text-h2) / 1.08 var(--font-serif);
+  letter-spacing: -0.012em;
+}
+
+/* Underlined link that inherits the surrounding type. */
+.link {
+  color: var(--link);
+  text-decoration: underline 1px;
+  text-decoration-color: var(--link-underline);
+  text-underline-offset: 0.34em;
+}
+
+.link:hover {
+  color: var(--link-hover);
+  text-decoration-color: currentColor;
+}
+
+/* Interface link (also used on buttons that read as links). */
+.textLink {
+  composes: link;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: 500 var(--text-ui) / 1.4 var(--font-sans);
+  cursor: pointer;
+}
+
+/* Metadata column: dates, labels and venue in columns 1–3. */
+.metaCol {
+  grid-column: 1 / 4;
+  color: var(--text-muted);
+  font-size: var(--text-ui);
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Decorative middle dot between metadata items (always aria-hidden). */
+.sep {
+  color: var(--text-muted);
+}
+
+@media (max-width: 1079px) {
+  .metaCol {
+    grid-column: 1 / -1;
+    margin-bottom: var(--meta-gap, 18px);
+  }
+}

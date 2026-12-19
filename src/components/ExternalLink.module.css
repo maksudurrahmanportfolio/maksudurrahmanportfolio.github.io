@@ -1,0 +1,5 @@
+/* inline-block keeps the parent link's underline from running under the arrow. */
+.arrow {
+  display: inline-block;
+  text-decoration: none;
+}

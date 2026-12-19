@@ -1,0 +1,64 @@
+/* Shared by Skills, Education, Leadership and Awards: half-width blocks of hairline rows. */
+
+.block {
+  grid-column: span 6;
+}
+
+.title {
+  margin-bottom: clamp(20px, 2.4vw, 32px);
+  font: 300 var(--text-h3) / 1.15 var(--font-serif);
+  letter-spacing: -0.01em;
+}
+
+/* Term and description side by side (Skills, Awards). */
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 11em) minmax(0, 1fr);
+  column-gap: var(--gutter);
+  padding-block: 10px;
+  border-top: 1px solid var(--rule);
+  font-size: var(--text-ui);
+  line-height: 1.55;
+}
+
+.row dd {
+  max-width: 35em;
+}
+
+.row dt {
+  font-weight: 500;
+}
+
+/* A titled item with a line or two below (Education, Leadership). */
+.item {
+  padding-block: 10px 14px;
+  border-top: 1px solid var(--rule);
+  font-size: var(--text-ui);
+  line-height: 1.55;
+}
+
+.item p {
+  max-width: 35em;
+}
+
+.itemTitle {
+  font-weight: 500;
+}
+
+.itemNote {
+  color: var(--text-muted);
+  font-size: var(--text-ui);
+}
+
+@media (max-width: 1079px) {
+  .block {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 699px) {
+  .row {
+    grid-template-columns: 1fr;
+    row-gap: 2px;
+  }
+}

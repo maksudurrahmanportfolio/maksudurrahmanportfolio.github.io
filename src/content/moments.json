@@ -1,0 +1,123 @@
+{
+  "convocation-1": {
+    "width": 1600,
+    "height": 2133,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "convocation-2": {
+    "width": 1600,
+    "height": 2133,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "convocation-4": {
+    "width": 1600,
+    "height": 1650,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "qubit-welcome": {
+    "width": 1600,
+    "height": 2000,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "uihp-team-amar-ukil": {
+    "width": 800,
+    "height": 550,
+    "widths": [
+      480,
+      800
+    ]
+  },
+  "ieee-general-secretary": {
+    "width": 800,
+    "height": 1131,
+    "widths": [
+      480,
+      800
+    ]
+  },
+  "research-club-senior-executive": {
+    "width": 619,
+    "height": 800,
+    "widths": [
+      480,
+      619
+    ]
+  },
+  "winner-award": {
+    "width": 1022,
+    "height": 521,
+    "widths": [
+      480,
+      1022
+    ]
+  },
+  "prize-money": {
+    "width": 1600,
+    "height": 1200,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "thesis-poster": {
+    "width": 1600,
+    "height": 1200,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "accelerating-bangladesh": {
+    "width": 1600,
+    "height": 1200,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "iot-radar-project": {
+    "width": 1600,
+    "height": 1200,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "software-engineering-project": {
+    "width": 1600,
+    "height": 1220,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "simulation-presentation": {
+    "width": 829,
+    "height": 344,
+    "widths": [
+      480,
+      829
+    ]
+  }
+}

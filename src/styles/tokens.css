@@ -1,0 +1,96 @@
+/*
+ * Design tokens: Forest Modernism · "Canopy" (approved concept 03).
+ *
+ * Contrast (WCAG 2): ivory on forest 10.57 · on-dark-muted on forest 6.09 · brass on forest 5.37 ·
+ * ivory on olive 8.22 · ink on ivory 13.87 · ink-muted on ivory 5.90.
+ * Back-to-top link: deep on band 5 4.70, ivory on band 4 (hover) 4.86.
+ * Brass and sage are never used for text on ivory (1.97 and 2.95).
+ *
+ * Breakpoints. Media queries cannot read custom properties, so modules write these out:
+ *   ≤1454 heavier interest names · ≥1334 light experience roles · ≤1230 heavier project headlines ·
+ *   ≤1199 hero, tablet layouts · ≤1079 navigation menu and single-column sections (interest names
+ *   align left, the project timeline moves to the left edge) · ≤699 phone · ≤374 and ≤359 narrow
+ *   phones (bar and largest type one step down)
+ */
+
+:root {
+  /* Colour: palette */
+  --color-forest: #243b2a; /* main ground */
+  --color-olive: #354c32; /* raised areas: the mobile menu panel */
+  --color-deep: #20231f; /* first research band, footer */
+  --color-ivory: #f1f0e5; /* text on green; the light half of the page */
+  --color-on-dark-muted: #b4baad; /* secondary text on green */
+  --color-brass: #c9a95c; /* CV action and focus ring on dark; never text on ivory */
+  --color-ink: #20231f; /* text on ivory */
+  --color-ink-muted: #5b5c56; /* metadata on ivory */
+  --color-portrait-ground: #86917a; /* behind the portrait while it loads */
+
+  /* Colour: the research tone bands, dark to light (bands 4 and 6 are OKLCH midpoints).
+     Band 5 also fills the back-to-top link, band 4 its hover. */
+  --band-1: #20231f;
+  --band-2: #243b2a;
+  --band-3: #354c32;
+  --band-4: #5a6e4e;
+  --band-5: #82916b;
+  --band-6: #bbbfa5;
+  --band-7: #f1f0e5;
+
+  /* Colour: hairlines and underlines */
+  --rule-on-dark: rgb(241 240 229 / 0.14);
+  --rule-on-light: rgb(32 35 31 / 0.14);
+  --underline-on-dark: rgb(180 186 173 / 0.5);
+  --underline-on-light: rgb(36 59 42 / 0.4);
+  --underline-ivory: rgb(241 240 229 / 0.45);
+
+  /* Colour: the hero's one soft top-left light */
+  --hero-light:
+    radial-gradient(
+      ellipse 64% 80% at 7% -8%,
+      rgb(140 154 116 / 0.21) 0%,
+      rgb(140 154 116 / 0.135) 26%,
+      rgb(140 154 116 / 0.06) 50%,
+      rgb(140 154 116 / 0.015) 68%,
+      rgb(140 154 116 / 0) 80%
+    ),
+    radial-gradient(
+      ellipse 74% 92% at 7% -8%,
+      rgb(201 169 92 / 0) 34%,
+      rgb(201 169 92 / 0.055) 54%,
+      rgb(201 169 92 / 0.02) 68%,
+      rgb(201 169 92 / 0) 80%
+    );
+
+  /* Type: families (the --font-* variables come from next/font in app/layout.tsx) */
+  --font-serif: var(--font-spectral, "Spectral"), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-commissioner, "Commissioner"), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* Type: scale. Spectral 200/300 only at 32px and above; 400 below that. */
+  --text-display: clamp(2.5rem, 5.4vw, 5.25rem); /* hero statement, Spectral 200 */
+  --text-h2: clamp(2.25rem, 3.4vw, 3.25rem); /* section titles, Spectral 300 */
+  --text-h3: 2rem; /* sub-section titles, CV action, Spectral 300 */
+  --text-body: 1.0625rem; /* 17px, Commissioner 400 */
+  --text-ui: 0.9375rem; /* 15px, links, labels and metadata */
+  --text-small: 0.875rem; /* 14px, navigation, footer */
+  --leading-body: 1.65;
+
+  /* Layout */
+  --maxw: 1560px;
+  --margin: clamp(20px, 3.4vw, 64px);
+  --gutter: clamp(16px, 2vw, 32px);
+  --bar-h: 72px;
+
+  /* Spacing */
+  --space-section: clamp(80px, 8.5vw, 136px);
+  --space-section-end: clamp(96px, 10vw, 160px);
+  --space-title: clamp(40px, 5vw, 72px);
+
+  /* Motion: the hero's one fade on load; the navigation underline and the back-to-top link use the same easing */
+  --duration-fade: 380ms;
+  --ease-fade: cubic-bezier(0.25, 0.6, 0.3, 1);
+}
+
+@media (max-width: 1079px) {
+  :root {
+    --bar-h: 60px;
+  }
+}

@@ -1,0 +1,168 @@
+.projects {
+  --title-gap: clamp(16px, 2vw, 24px);
+  --meta-gap: 12px;
+  padding-bottom: var(--space-section-end);
+}
+
+/*
+ * The projects as a timeline: one line down the start of column 4, with a round point beside each
+ * headline. As the page scrolls, ProjectTimeline fills the line down to a reading line just below the
+ * middle of the screen, and the points fill one by one as the line reaches them; the last one reached
+ * wears a soft halo. Without script, or with reduced motion, the line and every point stand complete.
+ */
+.timeline {
+  --rail-x: calc((100% - 11 * var(--gutter)) / 4 + 3 * var(--gutter)); /* the start of column 4 */
+  --rail-gap: clamp(22px, 2.2vw, 32px); /* from the line to the headlines */
+  --point: 15px;
+  position: relative;
+}
+
+.timeline::before,
+.timeline::after {
+  content: "";
+  position: absolute;
+  top: var(--rail-top, 0px);
+  bottom: var(--rail-bottom, 0px);
+  left: var(--rail-x);
+  width: 2px;
+  margin-left: -1px;
+}
+
+/* The track, and the forest line that fills it. */
+.timeline::before {
+  background: var(--band-6);
+}
+
+.timeline::after {
+  background: var(--color-forest);
+}
+
+.timeline[data-live]::after {
+  bottom: auto;
+  height: var(--fill, 0px);
+}
+
+.project {
+  align-items: baseline;
+  padding-block: clamp(28px, 3.6vw, 52px);
+}
+
+/* The section's own end space follows the last project. */
+.project:last-child {
+  padding-bottom: 0;
+}
+
+.name {
+  display: block;
+  color: var(--color-ink);
+  font-size: var(--text-ui);
+  font-weight: 500;
+}
+
+/* The headline and text, to the right of the line. */
+.body {
+  grid-column: 4 / 12;
+  padding-left: var(--rail-gap);
+}
+
+.problem {
+  position: relative;
+  max-width: 44ch;
+  font: 300 clamp(1.75rem, 2.6vw, 2.5rem) / 1.18 var(--font-serif);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+/* Spectral 300 only where the headline is set at 32px or more. */
+@media (max-width: 1230px) {
+  .problem {
+    font-weight: 400;
+  }
+}
+
+.secondary .problem {
+  font-size: clamp(1.5rem, 2vw, 1.875rem);
+}
+
+/* A round point on the line, level with the middle of the headline's first line (1.18 ÷ 2). */
+.point {
+  position: absolute;
+  top: calc(0.59em - var(--point) / 2);
+  left: calc(-1 * var(--rail-gap) - var(--point) / 2);
+  width: var(--point);
+  height: var(--point);
+  border: 2px solid var(--color-forest);
+  border-radius: 50%;
+  background: var(--color-forest);
+}
+
+.timeline[data-live] .point {
+  transition:
+    background-color 320ms var(--ease-fade),
+    border-color 320ms var(--ease-fade),
+    box-shadow 320ms var(--ease-fade),
+    transform 320ms var(--ease-fade);
+}
+
+/* Not reached yet: an open ring on the track. */
+.timeline[data-live] .project:not([data-reached]) .point {
+  border-color: var(--band-5);
+  background: var(--color-ivory);
+  transform: scale(0.8);
+}
+
+/* The point the line reached last. */
+.timeline[data-live] .project[data-current] .point {
+  box-shadow: 0 0 0 5px rgb(36 59 42 / 0.14);
+}
+
+.text {
+  max-width: 44em;
+  margin-top: 14px;
+}
+
+/* Contribution and stack: the prototype's quiet "Stack: CNNs" line, one per fact. */
+.facts {
+  margin-top: 0.7em;
+  color: var(--text-muted);
+  font-size: var(--text-ui);
+  line-height: 1.55;
+}
+
+.facts div + div {
+  margin-top: 0.25em;
+}
+
+.facts dt,
+.facts dd {
+  display: inline;
+}
+
+.facts dt::after {
+  content: ":";
+}
+
+.facts dt {
+  margin-right: 0.3em;
+}
+
+/* Single column: the line runs down the left edge, and each project sits to its right. */
+@media (max-width: 1079px) {
+  .timeline {
+    --rail-x: 8px;
+    --indent: 34px;
+  }
+
+  .project {
+    padding-left: var(--indent);
+  }
+
+  .body {
+    grid-column: 1 / -1;
+    padding-left: 0;
+  }
+
+  .point {
+    left: calc(var(--rail-x) - var(--indent) - var(--point) / 2);
+  }
+}

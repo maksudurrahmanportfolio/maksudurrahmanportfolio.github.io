@@ -1,0 +1,225 @@
+/*
+ * My moments: one collage on ivory, in rows of twelve columns. A row is (--ra columns + --rb gaps) ÷
+ * --rr tall; each photo spans --c columns and fills its frame, cropped around its focus point where
+ * the shapes differ. A set shows its photos whole, side by side, each as wide as its shape (--r) asks.
+ * Phones use six columns: a photo spans --pc of them, with a frame of the shape --pr, and a set takes
+ * a line of its own.
+ */
+
+.moments {
+  --title-gap: clamp(24px, 3vw, 44px);
+  /* Wide enough to set every photo apart, pale ones side by side included. */
+  --gap: clamp(10px, 1.4vw, 20px);
+  --radius: clamp(10px, 1vw, 14px);
+  padding-bottom: var(--space-section-end);
+}
+
+/* A container, so a row's height can follow from the collage's width (cqw). */
+.collage {
+  container-type: inline-size;
+  display: grid;
+  gap: var(--gap);
+}
+
+.row {
+  --column: calc((100cqw - 11 * var(--gap)) / 12);
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr);
+  gap: var(--gap);
+  height: calc((var(--ra) * var(--column) + var(--rb) * var(--gap)) / var(--rr));
+}
+
+/* No minimum size, so a photo's own height cannot stretch its row. */
+.tile,
+.set {
+  position: relative;
+  grid-column: span var(--c);
+  min-width: 0;
+  min-height: 0;
+}
+
+.set {
+  display: flex;
+  gap: var(--gap);
+}
+
+.set > .tile {
+  flex: var(--r) 1 0;
+}
+
+.open {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+  isolation: isolate; /* keeps the photo inside the rounded corners while it zooms, in Safari too */
+  background: rgb(32 35 31 / 0.06); /* while the photo loads */
+  cursor: zoom-in;
+}
+
+.open img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/*
+ * The caption: on a screen with a pointer it lies over the foot of the photo while the pointer is on
+ * it or it has keyboard focus; elsewhere it is kept for screen readers and shown in the larger view.
+ */
+.tag {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (hover: hover) {
+  .tag {
+    inset: auto 0 0;
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 10px 14px 11px;
+    overflow: visible;
+    clip: auto;
+    border-radius: 0 0 var(--radius) var(--radius);
+    white-space: normal;
+    background: rgb(32 35 31 / 0.86);
+    color: var(--color-ivory);
+    font-size: var(--text-small);
+    line-height: 1.4;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 200ms var(--ease-fade);
+  }
+
+  .tile:hover .tag,
+  .tile:focus-within .tag {
+    opacity: 1;
+  }
+
+  .open img {
+    transition: transform 700ms var(--ease-fade);
+  }
+
+  .tile:hover .open img {
+    transform: scale(1.03);
+  }
+}
+
+@media (max-width: 699px) {
+  .row {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-rows: none;
+    height: auto;
+  }
+
+  .tile {
+    grid-column: span var(--pc);
+    aspect-ratio: var(--pr);
+  }
+
+  .set {
+    grid-column: 1 / -1;
+    height: calc((100cqw - (var(--n) - 1) * var(--gap)) / var(--sr));
+  }
+
+  .set > .tile {
+    aspect-ratio: auto;
+  }
+}
+
+/* ---------- The larger view: the photo on deep ink, with its caption and the controls ---------- */
+
+.viewer {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--color-deep);
+  color: var(--color-ivory);
+  overscroll-behavior: contain;
+}
+
+.viewer[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+
+.viewer::backdrop {
+  background: var(--color-deep);
+}
+
+.viewerBar,
+.viewerFoot {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px 32px;
+  padding-inline: var(--margin);
+  font-size: var(--text-ui);
+}
+
+.viewerBar {
+  align-items: center;
+  min-height: var(--bar-h);
+}
+
+.viewerFoot {
+  flex-wrap: wrap;
+  align-items: flex-end;
+  padding-block: 14px max(18px, env(safe-area-inset-bottom));
+}
+
+.counter {
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* A size container, so the photo can be fitted to it with cq units (width set on the element). */
+.stage {
+  container-type: size;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  padding-inline: var(--margin);
+  touch-action: pan-y pinch-zoom;
+}
+
+.viewerImage {
+  height: auto;
+  border-radius: var(--radius);
+  background: rgb(241 240 229 / 0.06); /* while the photo loads */
+  user-select: none;
+}
+
+.viewerCaption {
+  max-width: 44em;
+  padding-bottom: 11px;
+  line-height: 1.45;
+}
+
+.viewerNav {
+  display: flex;
+  gap: 28px;
+  margin-left: auto;
+}
+
+/* Controls keep a 44px target without looking bigger. */
+.control {
+  min-height: 44px;
+}

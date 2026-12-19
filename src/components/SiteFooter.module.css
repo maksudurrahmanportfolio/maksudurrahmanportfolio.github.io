@@ -1,0 +1,55 @@
+.footer {
+  padding-block: 36px;
+  background: var(--color-deep);
+  color: var(--color-on-dark-muted);
+  font-size: var(--text-small);
+}
+
+.inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 32px;
+}
+
+.name {
+  color: var(--color-ivory);
+  font: 400 var(--text-body) / 1.4 var(--font-serif);
+}
+
+/* Site index: a quiet second row, set off by a hairline; only needed without JavaScript. */
+:global(.js) .index {
+  display: none;
+}
+
+.index {
+  flex-basis: 100%;
+  margin-top: 20px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule-on-dark);
+}
+
+.index ul {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 24px;
+}
+
+.index a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+}
+
+.index a:hover {
+  color: var(--color-ivory);
+  text-decoration: underline 1px;
+  text-underline-offset: 0.34em;
+}
+
+@media (max-width: 699px) {
+  .inner {
+    flex-direction: column;
+  }
+}

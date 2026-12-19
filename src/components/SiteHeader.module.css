@@ -1,0 +1,210 @@
+.header {
+  --focus: var(--color-brass);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  height: var(--bar-h);
+  color: var(--color-ivory);
+}
+
+/* `scrolled` is set on <html> by the inline script in the root layout. */
+:global(.scrolled) .header,
+.header[data-open] {
+  background: var(--color-forest);
+  box-shadow: 0 1px 0 var(--rule-on-dark);
+}
+
+/* Without JavaScript the bar cannot tell when to turn solid, so it stays solid and in the flow. */
+:global(.no-js) .header {
+  position: relative;
+  background: var(--color-forest);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 2.4vw, 40px);
+  height: 100%;
+}
+
+.name {
+  margin-right: auto;
+  padding-block: 14px;
+  font: 400 1.25rem / 1 var(--font-serif);
+  letter-spacing: 0.004em;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.list {
+  display: flex;
+  gap: clamp(18px, 2.1vw, 34px);
+}
+
+.list a {
+  display: block;
+  padding-block: 14px;
+  color: var(--color-on-dark-muted);
+  font-size: var(--text-small);
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+}
+
+.list a:hover {
+  color: var(--color-ivory);
+}
+
+/* Desktop: a 1px line draws in under the link on hover and keyboard focus (inside the link's padding, so no layout shift). */
+@media (min-width: 1080px) {
+  .list a {
+    position: relative;
+  }
+
+  .list a::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 5px;
+    left: 0;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 240ms cubic-bezier(0.25, 0.6, 0.3, 1);
+    pointer-events: none;
+  }
+
+  .list a:focus-visible::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
+
+@media (hover: hover) and (min-width: 1080px) {
+  .list a:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .list a::after {
+    transition: none;
+  }
+}
+
+.menu {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 2px;
+  border: 0;
+  background: none;
+  color: var(--color-ivory);
+  font: 500 var(--text-ui) / 1 var(--font-sans);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.menu[aria-expanded="true"] {
+  text-decoration: underline 1px var(--color-brass);
+  text-underline-offset: 0.42em;
+}
+
+@media (max-width: 1079px) {
+  .bar {
+    gap: 18px;
+  }
+
+  .name {
+    font-size: 1.125rem;
+  }
+
+  .menu {
+    display: inline-flex;
+  }
+
+  /* Full-width list panel on olive, below the bar; it scrolls on its own on short screens. */
+  .nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    max-height: calc(100dvh - var(--bar-h));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 6px var(--margin) 22px;
+    background: var(--color-olive);
+    box-shadow: 0 1px 0 var(--rule-on-dark) inset;
+  }
+
+  .header[data-open] .nav {
+    display: block;
+  }
+
+  .list {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .list a {
+    padding: 14px 0;
+    color: var(--color-ivory);
+    font-size: 1.25rem;
+    letter-spacing: 0;
+  }
+}
+
+/* Short landscape screens: a tighter list, so every item fits or scrolls into view. */
+@media (max-width: 1079px) and (max-height: 480px) {
+  .list a {
+    padding-block: 10px;
+  }
+}
+
+/* Phones: if the text is enlarged or re-spaced, the bar grows and wraps instead of clipping Menu. */
+@media (max-width: 699px) {
+  .header,
+  .bar {
+    height: auto;
+    min-height: var(--bar-h);
+  }
+
+  .bar {
+    flex-wrap: wrap;
+    row-gap: 0;
+  }
+
+  .name {
+    white-space: normal;
+  }
+}
+
+/* Narrow phones: tighten the bar so name, Download CV and Menu stay on one line. */
+@media (max-width: 374px) {
+  .bar {
+    gap: 14px;
+  }
+
+  .name {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 359px) {
+  .bar {
+    gap: 10px;
+  }
+
+  .name {
+    font-size: 0.875rem;
+  }
+
+  .menu {
+    font-size: var(--text-small);
+  }
+}

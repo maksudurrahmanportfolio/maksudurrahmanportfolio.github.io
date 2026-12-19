@@ -1,0 +1,83 @@
+/*
+ * The dock is a zero-height sticky strip at the end of <main>. While the page scrolls, the link rides
+ * at the foot of the screen; at the end it rests in the Contact section's bottom space, so it never
+ * covers the footer. It appears once the first screen is scrolled past ("past-hero" on <html>, set
+ * by the inline script in app/layout.tsx), and is always shown without JavaScript.
+ */
+.dock {
+  position: sticky;
+  bottom: 0;
+  z-index: 30; /* under the bar and its menu (40) */
+  height: 0;
+}
+
+.link {
+  position: absolute;
+  right: var(--margin);
+  bottom: var(--margin);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid transparent; /* drawn only in forced-colours mode */
+  background: var(--band-5);
+  color: var(--color-deep); /* 4.70 on band 5 */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition:
+    opacity 240ms var(--ease-fade),
+    transform 240ms var(--ease-fade),
+    visibility 0s linear 240ms,
+    background-color 160ms,
+    color 160ms;
+}
+
+:global(.past-hero) .link,
+:global(.no-js) .link {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 240ms var(--ease-fade),
+    transform 240ms var(--ease-fade),
+    visibility 0s,
+    background-color 160ms,
+    color 160ms;
+}
+
+/* Out of the way while the phone menu is open. */
+:global(body:has(header[data-open])) .link {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.icon {
+  width: 20px;
+  height: 20px;
+  transition: transform 200ms var(--ease-fade);
+}
+
+@media (hover: hover) {
+  .link:hover {
+    background: var(--band-4);
+    color: var(--color-ivory); /* 4.86 on band 4 */
+  }
+
+  .link:hover .icon {
+    transform: translateY(-2px);
+  }
+}
+
+/* One ring for both halves of the page: ivory against the square, deep outside it. */
+.link:focus-visible {
+  outline: 2px solid var(--color-deep);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--color-ivory);
+}
+
+@media print {
+  .dock {
+    display: none;
+  }
+}

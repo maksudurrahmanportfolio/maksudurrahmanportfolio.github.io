@@ -1,0 +1,8 @@
+/* Skills, Education, Leadership and Awards: a compact two-column run on ivory. */
+.details {
+  padding-bottom: var(--space-section-end);
+}
+
+.detailsGrid {
+  row-gap: clamp(64px, 7vw, 104px);
+}

@@ -1,0 +1,51 @@
+/* Nav bar: brass, underlined, the one persistent action. */
+.nav {
+  padding-block: 14px;
+  color: var(--color-brass);
+  font: 500 var(--text-small) / 1 var(--font-sans);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  text-decoration: underline 1px;
+  text-underline-offset: 0.42em;
+}
+
+.nav:hover {
+  text-decoration-thickness: 2px;
+}
+
+@media (max-width: 1079px) {
+  .nav {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-block: 0;
+    font-size: var(--text-ui);
+  }
+}
+
+/* Narrow phones: one size down, so the bar keeps to one line (see SiteHeader). */
+@media (max-width: 359px) {
+  .nav {
+    font-size: var(--text-small);
+  }
+}
+
+/* Hero and Contact: a line of ivory Spectral 300 with a brass underline. */
+.primary {
+  display: inline-block;
+  padding: 4px 0 6px;
+  color: var(--color-ivory);
+  text-decoration: none;
+}
+
+.label {
+  font: 300 var(--text-h3) / 1.15 var(--font-serif);
+  letter-spacing: -0.005em;
+  text-decoration: underline 2px var(--color-brass);
+  text-decoration-skip-ink: none;
+  text-underline-offset: 0.26em;
+}
+
+.primary:hover .label {
+  text-decoration-thickness: 3px;
+}
