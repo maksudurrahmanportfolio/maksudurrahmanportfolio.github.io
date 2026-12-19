@@ -1,4 +1,4 @@
-import { Fragment } from "react";
+import { type CSSProperties, Fragment } from "react";
 import { hero, person, profiles } from "@/content/profile";
 import shared from "@/styles/shared.module.css";
 import { ContactIcon } from "./ContactIcon";
@@ -13,6 +13,9 @@ import styles from "./Hero.module.css";
  */
 export function Hero() {
   const linkClass = `${shared.textLink} ${styles.elsewhereLink}`;
+  /* The statement's phrases for the opening animation: split at ordinary spaces only, so each phrase that
+     keep() holds together rises as one piece and the lines break exactly where they did before. */
+  const phrases = hero.statement.split(" ");
 
   return (
     <section className={`${styles.hero} surface-dark`} aria-labelledby="hero-name">
@@ -23,7 +26,20 @@ export function Hero() {
           <h1 className="visually-hidden" id="hero-name">
             {person.name}
           </h1>
-          <p className={styles.statement}>{hero.statement}</p>
+          <p className={styles.statement}>
+            {/* Screen readers read the statement once, whole; the phrases are only the animation's pieces. */}
+            <span className="visually-hidden">{hero.statement}</span>
+            <span aria-hidden="true">
+              {phrases.map((phrase, index) => (
+                <Fragment key={index}>
+                  {index > 0 && " "}
+                  <span className={styles.phrase} style={{ "--i": index } as CSSProperties}>
+                    <span className={styles.phraseText}>{phrase}</span>
+                  </span>
+                </Fragment>
+              ))}
+            </span>
+          </p>
         </div>
 
         <figure className={styles.window}>

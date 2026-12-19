@@ -364,6 +364,16 @@ export const projects: readonly Project[] = [
     secondary: true,
   },
   {
+    name: "Laboratory Management System",
+    tags: ["Software", "Higher education"],
+    problem: "Managing a university department’s laboratory",
+    /** From his own message (19 Dec 2026): built for UITS Civil Engineering; "full lab manage kora jay". */
+    summary: [
+      `Developed a laboratory management system for the Department of ${keep("Civil Engineering")}, University of Information Technology & Sciences, for managing the whole laboratory.`,
+    ],
+    secondary: true,
+  },
+  {
     name: `UITS Civil Engineering ${whole("e-library")}`,
     tags: ["Web", "Higher education"],
     problem: "A digital library for a university department",
