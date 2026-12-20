@@ -52,6 +52,8 @@ export interface Person {
 export const person: Person = {
   name: "Maksudur Rahman",
   formalName: "Md Maksudur Rahman",
+  // jobTitle and employer are not shown on the page: only search engines read them. Change them with
+  // Work experience and the hero's facts when the job changes.
   jobTitle: "Software Engineer",
   employer: "Qubit",
   city: "Dhaka",
@@ -87,10 +89,14 @@ export interface SiteMeta {
   shortName: string;
 }
 
+/**
+ * What search results and link previews (WhatsApp, LinkedIn and others) show. General on purpose (his
+ * request, 20 Dec 2026): no job title and no employer, so a new job changes nothing here.
+ */
 export const site: SiteMeta = {
-  title: "Maksudur Rahman — Software Engineer",
+  title: "Maksudur Rahman — Portfolio",
   description:
-    "Software engineer at Qubit in Dhaka, Bangladesh, and data science, AI and machine learning enthusiast. Published at IEEE QPAIN 2025.",
+    "Data science, AI and machine learning enthusiast based in Dhaka, Bangladesh. Published at IEEE QPAIN 2025.",
   siteName: "Maksudur Rahman",
   shortName: "M. Rahman",
 };

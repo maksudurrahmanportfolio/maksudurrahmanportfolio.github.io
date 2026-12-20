@@ -1,6 +1,6 @@
 # Maksudur Rahman — portfolio
 
-This is the personal site of Maksudur Rahman, Software Engineer, Dhaka, Bangladesh.
+This is the personal site of Maksudur Rahman, Dhaka, Bangladesh.
 
 - **Design:** "Forest Modernism · Canopy". It uses forest green and warm ivory, a brass accent for the CV, and the Spectral and Commissioner typefaces.
 - **How it's built:** Next.js 16 (App Router), React 19 and TypeScript, exported as a fully static site.
@@ -59,7 +59,7 @@ site/
 │  ├─ cv/Maksudur-Rahman.pdf      the downloadable CV (no phone number)
 │  ├─ img/                        the portrait as AVIF, WebP and JPEG at three widths each
 │  ├─ img/moments/                the My moments photos, as WebP at up to three widths each
-│  └─ og.jpg                      link-preview image for LinkedIn, WhatsApp and others (1200 × 630)
+│  └─ link-preview.jpg            the picture LinkedIn, WhatsApp and others show with a shared link (1200 × 630)
 ├─ src/
 │  ├─ app/                        layout and metadata, the page, 404, sitemap, robots, manifest, icons
 │  ├─ components/                 one component per section, each with its own CSS Module
@@ -74,6 +74,9 @@ site/
 ## Common edits
 
 - **Text.** Edit `src/content/profile.ts`. Every section reads from it.
+- **A new job.** In `profile.ts`, update Work experience, the hero's facts, and `jobTitle` and `employer`
+  under `person` (search engines read those two). The site's title, its description and the link-preview
+  picture name no job, so they stay as they are.
 - **A new CV.**
   1. Make a copy without your phone number, and set its PDF title to "Maksudur Rahman" (PDF viewers show the title as the CV's name). The site's copy must never show your phone number.
   2. Save it as `public/cv/Maksudur-Rahman.pdf`, replacing the old one. Browsers save the download as "Maksudur Rahman.pdf".
@@ -83,7 +86,8 @@ site/
      - 2:3 crops at 480, 720 and 900 px wide, for tablets and desktops;
      - 4:5 crops at 480, 800 and 1000 px wide, for phones.
   2. Update `portraitAlt` in `profile.ts`.
-  3. Make a new `public/og.jpg`.
+  3. Run `J:\8. PortfolioWEB\.tools\preview\make_link_preview.py`. It makes a new `public/link-preview.jpg`
+     from the 2:3 portrait: the photo alone, centred, because WhatsApp and others show only its middle square.
   4. The browser-tab icons are cut from the portrait too: make new `src/app/icon.png` (512 px, round),
      `src/app/apple-icon.png` (180 px, square) and `src/app/favicon.ico` (16, 32 and 48 px).
 - **A photo in My moments.**

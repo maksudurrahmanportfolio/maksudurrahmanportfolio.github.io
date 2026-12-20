@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Commissioner, Spectral } from "next/font/google";
-import { site } from "@/content/profile";
+import { hero, site } from "@/content/profile";
 import { THEME_COLOR } from "@/lib/site";
 import { absoluteUrl } from "@/lib/urls";
 import "@/styles/tokens.css";
@@ -33,13 +33,15 @@ export const metadata: Metadata = {
     title: site.title,
     description: site.description,
     locale: "en_GB",
-    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: site.title }],
+    // The portrait alone: the title and description beside it carry the words. A new file name, so apps
+    // that saved the old picture (with "Software engineer.") fetch this one.
+    images: [{ url: "/link-preview.jpg", width: 1200, height: 630, alt: hero.portraitAlt }],
   },
   twitter: {
     card: "summary_large_image",
     title: site.title,
     description: site.description,
-    images: ["/og.jpg"],
+    images: [{ url: "/link-preview.jpg", alt: hero.portraitAlt }],
   },
   robots: { index: true, follow: true },
 };
