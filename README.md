@@ -117,15 +117,16 @@ site/
 
 1. **Check every detail in `src/content/profile.ts`.** Make sure it is current and confirmed.
 2. **Check the CV.** Make sure `public/cv/Maksudur-Rahman.pdf` is the version you want anyone to download. It is public on the site, and in the repository too if the repository is public.
-3. **Choose the address and set `NEXT_PUBLIC_SITE_URL` to it.** For example, https://maksudurrahman088.github.io or a domain of your own. Canonical links, the link preview, `sitemap.xml` and `robots.txt` are all built from it.
+3. **Choose the address and set `NEXT_PUBLIC_SITE_URL` to it.** For example, https://maksudurrahmanportfolio.github.io (the address in use) or a domain of your own. Canonical links, the link preview, `sitemap.xml` and `robots.txt` are all built from it.
 
 > **Publish only this `site/` folder.** The parent folder holds private files, such as the full CVs and the original photos. Never upload it.
 
 ### Option A: GitHub Pages (workflow included)
 
 1. **Create a public repository on GitHub.**
-   - Name it `maksudurrahman088.github.io` for the address https://maksudurrahman088.github.io/.
-   - Any other name works too. For example, `portfolio` publishes at https://maksudurrahman088.github.io/portfolio/.
+   - Name it `<owner>.github.io` to publish at https://<owner>.github.io/. This site lives in the free organization
+     `maksudurrahmanportfolio` as `maksudurrahmanportfolio.github.io`, so it publishes at https://maksudurrahmanportfolio.github.io/.
+   - Any other name works too. For example, `portfolio` would publish at https://maksudurrahmanportfolio.github.io/portfolio/.
    - The workflow detects the address and any sub-folder from the Pages settings, so no further setup is needed.
 2. **Push this folder as the repository root.** Run each command in order.
 
@@ -147,7 +148,7 @@ site/
    ```
    Connect it to the GitHub repository:
    ```powershell
-   git remote add origin https://github.com/maksudurrahman088/maksudurrahman088.github.io.git
+   git remote add origin https://github.com/maksudurrahmanportfolio/maksudurrahmanportfolio.github.io.git
    ```
    Upload it:
    ```powershell

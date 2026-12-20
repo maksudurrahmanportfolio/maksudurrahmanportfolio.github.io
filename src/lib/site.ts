@@ -3,7 +3,7 @@
  */
 
 /** Public URL of the deployed site, without a trailing slash (see .env.example). */
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://maksudurrahman088.github.io").replace(/\/+$/, "");
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://maksudurrahmanportfolio.github.io").replace(/\/+$/, "");
 
 /** Sub-folder the site is served from, e.g. "/portfolio" on a GitHub Pages project site; "" otherwise. */
 export const BASE_PATH = (process.env.NEXT_PUBLIC_BASE_PATH || "").replace(/\/+$/, "");
