@@ -360,13 +360,25 @@ export const projects: readonly Project[] = [
     stack: "CNNs",
   },
   {
+    name: "KNIHAA",
+    tags: ["Web", "Association"],
+    problem: "One website for a BUET hall’s events, members and reunions",
+    /**
+     * From his own message and his screenshot of the site (20 Dec 2026): "buet er ei hall er jonno website
+     * ami banay disi". The pages named are the site's own menu. KNIHAA is not spelled out: the site doesn't.
+     */
+    summary: [
+      `Developed the website of KNIHAA, the association of Kazi Nazrul Islam Hall, Bangladesh University of Engineering and Technology${NB}(BUET). It also has pages for donations, a photo gallery and publications, with registration and login.`,
+    ],
+    secondary: true,
+  },
+  {
     name: "Roads and Highways Department",
     tags: ["3D design", "Government"],
-    problem: `3D design of laboratory equipment for a${NB}road research centre`,
-    /** From his own message (19 Dec 2026); the centre's name as the department gives it. */
-    summary: [
-      `Created the 3D design of the laboratory equipment for the Road Research and Training Centre${NB}(RRTC) of the Roads and Highways Department${NB}(RHD), Bangladesh.`,
-    ],
+    /** The centre's full name, as the department gives it (he asked for "Training" to be in it, 20 Dec 2026). */
+    problem: `3D design of laboratory equipment for the${NB}Road Research and Training Centre`,
+    /** From his own message (19 Dec 2026). */
+    summary: [`Created for the centre${NB}(RRTC) of Bangladesh’s Roads and Highways Department${NB}(RHD).`],
     secondary: true,
   },
   {
